@@ -1,6 +1,6 @@
 # Workflow
 # Should have name
-name: CI/CD
+name: hello
 
 # On tells when the workflow should run (Give indentation by tab)
 on:
