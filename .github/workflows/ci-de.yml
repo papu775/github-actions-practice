@@ -1,0 +1,35 @@
+name: CI/CD
+
+on: 
+  workflow_dispatch:
+
+jobs:
+  code:
+    name: pull the code
+    runs-on: ubuntu-latest
+    steps:
+      - name: pull
+        run: echo "pull the code.."
+  build:
+    name: build the code
+    needs: code
+    runs-on: ubuntu-latest
+    steps:
+      - name: build
+        run: echo "build the code.."
+  test:
+    name: test the code
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: test the code
+        run: echo "test the code.."
+  deploy:
+    name: deploy the code
+    needs:
+      - build
+      - test
+    runs-on: ubuntu-latest
+    steps:
+      - name: deploy the code
+        run: echo "deploy the code.."
